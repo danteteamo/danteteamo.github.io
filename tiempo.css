@@ -1,0 +1,183 @@
+/* Estilos generales */
+body {
+    font-family: sans-serif;
+    overflow: hidden;
+    margin: 0;
+    max-height: 100vh;
+    min-height: 100vh;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+}
+
+.pregunta {
+    opacity: 1;
+    transition: opacity 1s ease-out;
+}
+
+.pregunta small {
+    display: block;
+    text-align: center;
+    margin-bottom: 1em;
+}
+
+.images {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 12em;
+}
+
+.images > * {
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+#imgDetras {
+    position: absolute;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity .8s ease-out;
+}
+
+#imgDelante {
+    position: absolute;
+    opacity: 1;
+    z-index: 0;
+    transition: opacity .4s ease-out;
+}
+
+/* Botones */
+.buttons {
+    display: flex;
+    max-width: 15em;
+    margin: auto;
+    margin-top: 20px;
+    position: relative;
+    height: 60px;
+}
+
+.buttons > * {
+    position: absolute;
+    font-size: 1.5em;
+    padding: .5em 1em;
+    border: solid 2px;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: inherit;
+    cursor: pointer;
+}
+
+#btnSi {
+    z-index: 1;
+    right: 0;
+    background-color: #AFAA;
+    border-color: #7F7;
+}
+
+#btnNo {
+    z-index: 0;
+    background-color: #FAAA;
+    border-color: #F77;
+}
+
+main {
+    position: relative;
+}
+
+.calc {
+    margin: 2em 10vw;
+    width: 80vw;
+
+    height: max-content;
+    left: 0;
+    background-color: #ff679a; /*#fd9eba*/
+    position: absolute;
+    top: 100vh;
+    opacity: 0;
+    transition:
+        opacity 1s ease-in,
+        top 1s ease-out;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+    box-sizing: border-box;
+    padding: 2em;
+}
+
+.progress-container {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2em;
+    background: #fff;
+    border-radius: 1em;
+    box-shadow: 0 2px 8px #0002;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: width 0.1s linear;
+}
+
+.prog {
+    padding-bottom: inherit;
+    background-color: inherit;
+}
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #af77e3, #ffb6c1);
+    border-radius: 1em;
+}
+
+.list {
+    padding: 2em;
+    height: 0;
+    overflow: hidden;
+    transition: opacity .8s ease-out, height .4s ease-out;
+    scrollbar-color: lightpink #ff679a;
+}
+
+.list.show > section > section {
+    opacity: 1;
+}
+
+/* For Webkit browsers */
+.list::-webkit-scrollbar {
+    background: #ff679a;
+    border-radius: 4px;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background: lightpink;
+    border-radius: 4px;
+}
+
+.list section {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1em;
+}
+
+.list > section > section {
+    background-color: #ff679a;
+    opacity: 0;
+    border: double 20px lightpink;
+    box-sizing: border-box;
+    text-align: center;
+    width: 100%;
+    padding: 1em;
+    color: white;
+    border-radius: 20px;
+} 
